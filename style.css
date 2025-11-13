@@ -1,0 +1,432 @@
+/* --- 1. VARIÁVEIS DE DESIGN E RESET --- */
+:root {
+    --fundo-claro: #fdf8f5;        /* Um branco-rosado muito sutil */
+    --fundo-escuro: #4a4a4a;       /* Cinza chumbo */
+    --rosa-suave: #EAD2D8;        /* Rosa pálido / "blush" */
+    --rosa-acento: #D99AA9;       /* Rosa mais forte, mas elegante */
+    --texto-principal: #333333;   /* Cinza escuro (para texto) */
+    --texto-claro: #f5f5f5;
+    --sombra: 0 4px 12px rgba(0,0,0,0.05);
+
+    /* Fontes */
+    --fonte-titulo: 'Playfair Display', serif;
+    --fonte-corpo: 'Montserrat', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* Para a rolagem suave dos links da navbar */
+}
+
+body {
+    font-family: var(--fonte-corpo);
+    background-color: var(--fundo-claro);
+    color: var(--texto-principal);
+    line-height: 1.7;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    color: var(--texto-principal);
+}
+
+h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.section {
+    padding: 6rem 0;
+}
+
+.section-subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    margin-bottom: 3rem;
+    color: #777;
+}
+
+/* --- 2. NAVBAR --- */
+.navbar {
+    background-color: rgba(253, 248, 245, 0.9); /* Fundo claro com transparência */
+    border-bottom: 1px solid var(--rosa-suave);
+    padding: 1rem 0;
+    position: sticky; /* Fica presa no topo */
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px); /* Efeito de vidro fosco */
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--fonte-titulo);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--rosa-acento);
+    text-decoration: none;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap; /* Para telas menores */
+}
+
+.nav-links li {
+    margin-left: 1.5rem; /* Espaçamento menor */
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--texto-principal);
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--rosa-acento);
+}
+
+/* --- 3. SEÇÃO SOBRE MIM (HERO) - ATUALIZADO --- */
+.hero {
+    background: linear-gradient(135deg, var(--fundo-claro) 0%, var(--rosa-suave) 100%);
+    padding: 8rem 0; /* Mais padding vertical */
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    /* Layout de coluna única, centralizado */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-text {
+    max-width: 800px; /* Limita a largura do texto */
+}
+
+.hero-text h1 {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.hero-text .subtitle {
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--texto-principal);
+    margin-bottom: 1.5rem;
+}
+
+.hero-text p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+/* --- 4. BOTÕES --- */
+.btn-primary, .btn-secondary {
+    display: inline-block;
+    padding: 0.8rem 1.8rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin: 0.25rem;
+}
+
+.btn-primary {
+    background-color: var(--rosa-acento);
+    color: white;
+    border: 2px solid var(--rosa-acento);
+}
+
+.btn-primary:hover {
+    background-color: #c48a9a;
+    border-color: #c48a9a;
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--texto-claro);
+    border: 2px solid var(--rosa-suave);
+}
+
+.btn-secondary:hover {
+    background-color: var(--rosa-suave);
+    color: var(--texto-principal);
+}
+
+/* --- 5. GALERIA DE MISSÕES (CARDS) --- */
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.missao-card {
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: var(--sombra);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-top: 5px solid var(--rosa-suave);
+    display: flex; /* Para o conteúdo se esticar */
+    flex-direction: column;
+}
+
+.missao-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    border-top-color: var(--rosa-acento);
+}
+
+.card-conteudo {
+    padding: 1.5rem 2rem;
+    flex-grow: 1; /* Faz o conteúdo ocupar o espaço */
+    display: flex;
+    flex-direction: column;
+}
+
+.card-conteudo h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+    color: var(--texto-principal);
+}
+
+.card-conteudo p {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    flex-grow: 1; /* Empurra os tags para baixo */
+}
+
+.card-tags {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: auto; /* Alinha os tags na base */
+}
+
+.card-tags li {
+    background-color: var(--fundo-claro);
+    border: 1px solid var(--rosa-suave);
+    color: var(--rosa-acento);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* --- 6. NOVA SEÇÃO - APRENDIZADOS --- */
+.section-extra {
+    background-color: #fff; /* Um branco para destacar da base */
+}
+
+.lista-aprendizados {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.aprendizado-card {
+    background: var(--fundo-claro);
+    padding: 2rem;
+    border-radius: 10px;
+    border-left: 5px solid var(--rosa-suave);
+    transition: box-shadow 0.3s ease;
+}
+
+.aprendizado-card:hover {
+    box-shadow: var(--sombra);
+}
+
+.aprendizado-card h3 {
+    color: var(--rosa-acento);
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+}
+
+/* --- 7. NOVA SEÇÃO - TEMAS --- */
+.section-dark {
+    background-color: var(--fundo-escuro);
+    color: var(--texto-claro);
+}
+
+.section-dark h2, .section-dark .section-subtitle {
+    color: var(--texto-claro);
+}
+
+.lista-temas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.tema-tag {
+    background: #5a5a5a;
+    border: 1px solid var(--rosa-suave);
+    color: var(--texto-claro);
+    padding: 0.7rem 1.4rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.tema-tag:hover {
+    background: var(--rosa-acento);
+    border-color: var(--rosa-acento);
+}
+
+/* --- 8. SEÇÃO DE CONTATO --- */
+.contato-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+/* (Reutiliza o .btn-primary, então não precisa de estilo extra) */
+
+
+/* --- 9. RODAPÉ --- */
+.footer {
+    text-align: center;
+    padding: 2rem;
+    background-color: var(--fundo-claro);
+    border-top: 1px solid var(--rosa-suave);
+    color: #999;
+    font-size: 0.9rem;
+}
+
+/* --- 10. MODAL (POPUP) - ATUALIZADO --- */
+.missao-detalhes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    backdrop-filter: blur(5px);
+    padding: 1rem; /* Adiciona padding para telas pequenas */
+}
+
+.missao-detalhes.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.detalhes-conteudo {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 2rem 2.5rem; /* Padding reduzido */
+    width: 100%;
+
+    /* --- MUDANÇA PRINCIPAL AQUI --- */
+    max-width: 650px;   /* Largura máxima menor */
+    max-height: 85vh;  /* Altura máxima menor */
+    overflow-y: auto;  /* Adiciona scroll INTERNO se o conteúdo passar */
+    /* --- FIM DA MUDANÇA --- */
+
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.missao-detalhes.active .detalhes-conteudo {
+    transform: scale(1);
+}
+
+.detalhes-conteudo h3 {
+    font-size: 1.8rem; /* Fonte menor */
+    color: var(--rosa-acento);
+    margin-bottom: 1rem;
+}
+
+.detalhes-conteudo h4 {
+    font-family: var(--fonte-corpo);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--texto-principal);
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 2px solid var(--rosa-suave);
+    padding-bottom: 0.3rem;
+}
+
+.detalhes-conteudo p, .detalhes-conteudo ul {
+    font-size: 1rem; /* Fonte menor */
+    margin-bottom: 1rem;
+}
+
+.detalhes-conteudo ul {
+    list-style-position: inside;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: #aaa;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    line-height: 1; /* Ajuste para o 'x' ficar alinhado */
+}
+
+.close-btn:hover {
+    color: var(--texto-principal);
+}
+
+/* --- 11. RESPONSIVIDADE --- */
+@media (max-width: 768px) {
+    .hero-text h1 {
+        font-size: 2.8rem;
+    }
+    .navbar .container {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    .nav-links {
+        justify-content: center;
+    }
+    .nav-links li {
+        margin: 0 0.5rem; /* Ajuste fino para caber */
+    }
+}
